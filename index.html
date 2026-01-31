@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ace User Manual</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero-emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #0a84ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title .icon {
+            font-size: 2rem;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: #1c1c1e;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #333;
+        }
+        
+        .card:hover {
+            border-color: #0a84ff;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .card-desc {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        .file-path {
+            background: #2c2c2e;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.8rem;
+            color: #30d158;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        .flow-diagram {
+            background: #1c1c1e;
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .flow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .flow-box {
+            background: #2c2c2e;
+            padding: 20px 30px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .flow-box.highlight {
+            background: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
+        }
+        
+        .flow-box .emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .flow-arrow {
+            font-size: 2rem;
+            color: #555;
+        }
+        
+        .bot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .bot-card {
+            background: #1c1c1e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        
+        .bot-card.main { border-color: #0a84ff; }
+        .bot-card.titans { border-color: #ff9f0a; }
+        .bot-card.wolfden { border-color: #ff453a; }
+        .bot-card.stoics { border-color: #bf5af2; }
+        .bot-card.paddys { border-color: #30d158; }
+        .bot-card.codex { border-color: #ffcc00; }
+        
+        .bot-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .bot-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .bot-role {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .bot-port {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+        
+        .faq {
+            background: #1c1c1e;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .faq-q {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0a84ff;
+        }
+        
+        .faq-a {
+            color: #ccc;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #1a3a1a 0%, #1c1c1e 100%);
+            border: 1px solid #30d158;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .tip-title {
+            color: #30d158;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge.read { background: #30d158; color: #000; }
+        .badge.write { background: #ff9f0a; color: #000; }
+        .badge.config { background: #0a84ff; }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="hero">
+        <div class="hero-emoji">🦀</div>
+        <h1>Ace User Manual</h1>
+        <p>Your second brain, explained</p>
+    </div>
+    
+    <div class="container">
+        
+        <!-- Who is Ace -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">👋</span> Who is Ace?</h2>
+            <div class="card">
+                <p style="font-size: 1.1rem; color: #ccc;">
+                    Ace is your AI assistant running on a server 24/7. I can read your messages, write files, search the web, manage your tasks, and coordinate with other AI bots.
+                </p>
+                <br>
+                <p style="color: #888;">
+                    I'm powered by Claude (Anthropic), running through Clawdbot on your AWS server. I have access to your workspace files, Discord, and the Genesis data system.
+                </p>
+            </div>
+        </div>
+        
+        <!-- The File System -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">📁</span> The File System</h2>
+            <p style="color: #888; margin-bottom: 20px;">These are the key files that make me work. Each has a specific job.</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">👤</div>
+                    <div class="card-title">USER.md</div>
+                    <div class="card-desc">Everything about YOU. Your name, timezone, preferences, projects, rules for how I should behave.</div>
+                    <span class="badge write">You Edit</span>
+                    <div class="file-path">~/clawd/USER.md</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">👻</div>
+                    <div class="card-title">SOUL.md</div>
+                    <div class="card-desc">My personality. Who I am, how I speak, my values. This is my core identity.</div>
+                    <span class="badge config">My Identity</span>
+                    <div class="file-path">~/clawd/SOUL.md</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <div class="card-title">AGENTS.md</div>
+                    <div class="card-desc">Operating instructions. How I should behave, what to read on startup, safety rules.</div>
+                    <span class="badge config">Behavior Rules</span>
+                    <div class="file-path">~/clawd/AGENTS.md</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <div class="card-title">TOOLS.md</div>
+                    <div class="card-desc">Technical cheat sheet. Discord IDs, port numbers, commands, API references.</div>
+                    <span class="badge read">Reference</span>
+                    <div class="file-path">~/clawd/TOOLS.md</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <div class="card-title">MEMORY.md</div>
+                    <div class="card-desc">Long-term memories. Important things I should never forget. Curated over time.</div>
+                    <span class="badge write">I Update</span>
+                    <div class="file-path">~/clawd/MEMORY.md</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">💓</div>
+                    <div class="card-title">HEARTBEAT.md</div>
+                    <div class="card-desc">Proactive check-in list. What I should look at during periodic heartbeats.</div>
+                    <span class="badge config">Checklist</span>
+                    <div class="file-path">~/clawd/HEARTBEAT.md</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Genesis -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">🧬</span> Genesis — The Brain</h2>
+            <p style="color: #888; margin-bottom: 20px;">Genesis is the central data store. All your tasks, projects, knowledge, and ideas live here.</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">📥</div>
+                    <div class="card-title">inbox/</div>
+                    <div class="card-desc">Unprocessed brain dumps. Raw captures waiting to be sorted.</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-title">gtd/</div>
+                    <div class="card-desc">GTD lists: next-actions, waiting-for, someday-maybe</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📁</div>
+                    <div class="card-title">para/</div>
+                    <div class="card-desc">PARA system: projects, areas, resources</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <div class="card-title">knowledge/</div>
+                    <div class="card-desc">Reference info, contacts, facts, steel-manned arguments</div>
+                </div>
+            </div>
+            
+            <div class="file-path" style="margin-top: 20px;">~/clawd/genesis/</div>
+        </div>
+        
+        <!-- The Bots -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">🤖</span> The Bots</h2>
+            <p style="color: #888; margin-bottom: 20px;">You have multiple AI bots running. Each has a different job.</p>
+            
+            <div class="bot-grid">
+                <div class="bot-card main">
+                    <div class="bot-emoji">🦀</div>
+                    <div class="bot-name">Ace</div>
+                    <div class="bot-role">Main brain. Central processor.</div>
+                    <div class="bot-port">Port 18789</div>
+                </div>
+                
+                <div class="bot-card titans">
+                    <div class="bot-emoji">🏛️</div>
+                    <div class="bot-name">Titans Arena</div>
+                    <div class="bot-role">Strategy. Empire building.</div>
+                    <div class="bot-port">Port 18790</div>
+                </div>
+                
+                <div class="bot-card wolfden">
+                    <div class="bot-emoji">🐺</div>
+                    <div class="bot-name">Wolf Den</div>
+                    <div class="bot-role">Sales. Persuasion.</div>
+                    <div class="bot-port">Port 18795</div>
+                </div>
+                
+                <div class="bot-card stoics">
+                    <div class="bot-emoji">🏛️</div>
+                    <div class="bot-name">Stoic Grove</div>
+                    <div class="bot-role">Philosophy. Mindset.</div>
+                    <div class="bot-port">Port 18796</div>
+                </div>
+                
+                <div class="bot-card paddys">
+                    <div class="bot-emoji">🍺</div>
+                    <div class="bot-name">Paddy's Pub</div>
+                    <div class="bot-role">Chaos. Entertainment.</div>
+                    <div class="bot-port">Port 18800</div>
+                </div>
+                
+                <div class="bot-card codex">
+                    <div class="bot-emoji">💻</div>
+                    <div class="bot-name">Codex</div>
+                    <div class="bot-role">Code writing. Building apps.</div>
+                    <div class="bot-port">CLI Tool</div>
+                </div>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-title">💡 Who does what?</div>
+                <p><strong>Ace</strong> = Central processor. Manages tasks, files, memory. Coordinates everything.</p>
+                <p><strong>Councils</strong> = Advisors. Ask them for strategy, sales help, philosophy, or chaos.</p>
+                <p><strong>Codex</strong> = Builder. Writes actual code for apps and features.</p>
+            </div>
+        </div>
+        
+        <!-- How Data Flows -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">🔄</span> How Data Flows</h2>
+            
+            <div class="flow-diagram">
+                <div class="flow-row">
+                    <div class="flow-box">
+                        <div class="emoji">🗣️</div>
+                        <div>You talk</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">
+                        <div class="emoji">💬</div>
+                        <div>Discord</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box highlight">
+                        <div class="emoji">🦀</div>
+                        <div>Ace</div>
+                    </div>
+                </div>
+                <div class="flow-row">
+                    <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                </div>
+                <div class="flow-row">
+                    <div class="flow-box">
+                        <div class="emoji">📱</div>
+                        <div>Apps</div>
+                    </div>
+                    <div class="flow-arrow">←</div>
+                    <div class="flow-box">
+                        <div class="emoji">💾</div>
+                        <div>Genesis</div>
+                    </div>
+                    <div class="flow-arrow">←</div>
+                    <div class="flow-box highlight">
+                        <div class="emoji">🦀</div>
+                        <div>Ace</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ -->
+        <div class="section">
+            <h2 class="section-title"><span class="icon">❓</span> Common Questions</h2>
+            
+            <div class="faq">
+                <div class="faq-q">Where do I put my preferences?</div>
+                <div class="faq-a">USER.md — that's your file. Tell me your timezone, rules, how you like things done.</div>
+            </div>
+            
+            <div class="faq">
+                <div class="faq-q">How do I add a task?</div>
+                <div class="faq-a">Just tell me in Discord or dump it in #brain-dump. I'll process it into Genesis.</div>
+            </div>
+            
+            <div class="faq">
+                <div class="faq-q">What if Ace crashes?</div>
+                <div class="faq-a">Run the health check: ~/clawd/scripts/council-health.sh status</div>
+            </div>
+            
+            <div class="faq">
+                <div class="faq-q">Which bot writes code?</div>
+                <div class="faq-a">Codex. It's a separate tool. Ace plans, Codex builds.</div>
+            </div>
+            
+            <div class="faq">
+                <div class="faq-q">Can councils see my private stuff?</div>
+                <div class="faq-a">They share the workspace but have separate sessions. MEMORY.md is only loaded in main Ace sessions, not group chats.</div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        🦀 Ace User Manual • Built Jan 31, 2026
+    </footer>
+    
+</body>
+</html>
