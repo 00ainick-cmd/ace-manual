@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Status Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #888;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .status-item {
+            text-align: center;
+        }
+        
+        .status-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .status-number.green { color: #30d158; }
+        .status-number.yellow { color: #ff9f0a; }
+        .status-number.red { color: #ff453a; }
+        
+        .status-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+        
+        .bot-section {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        .bot-card {
+            background: #1c1c1e;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+        
+        .bot-card.ace { border-color: #0a84ff; }
+        .bot-card.titans { border-color: #ff9f0a; }
+        .bot-card.wolfden { border-color: #ff453a; }
+        .bot-card.stoics { border-color: #bf5af2; }
+        .bot-card.paddys { border-color: #30d158; }
+        .bot-card.genealogy { border-color: #64d2ff; }
+        
+        .bot-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .bot-emoji {
+            font-size: 3rem;
+        }
+        
+        .bot-info {
+            flex: 1;
+        }
+        
+        .bot-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .bot-role {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        .bot-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .status-dot.online { background: #30d158; }
+        .status-dot.offline { background: #ff453a; }
+        
+        .bot-details {
+            padding: 0 25px 25px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .personality-box {
+            background: #2c2c2e;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #ccc;
+            font-style: italic;
+        }
+        
+        .personas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .persona-tag {
+            background: #333;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .reference-list {
+            list-style: none;
+        }
+        
+        .reference-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reference-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .ref-icon {
+            font-size: 1.2rem;
+        }
+        
+        .ref-status {
+            margin-left: auto;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+        
+        .ref-status.exists { background: #1a3a1a; color: #30d158; }
+        .ref-status.needed { background: #3a1a1a; color: #ff453a; }
+        
+        .activity-log {
+            background: #2c2c2e;
+            border-radius: 12px;
+            padding: 15px;
+        }
+        
+        .activity-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #3c3c3e;
+            font-size: 0.9rem;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-time {
+            color: #888;
+            font-size: 0.8rem;
+        }
+        
+        .rating-section {
+            background: #2c2c2e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .rating-stars {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+        
+        .rating-note {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .no-rating {
+            color: #555;
+            font-style: italic;
+        }
+        
+        .add-bot-card {
+            background: #1c1c1e;
+            border: 2px dashed #333;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .add-bot-card:hover {
+            border-color: #555;
+        }
+        
+        .add-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-divider {
+            text-align: center;
+            color: #555;
+            font-size: 0.8rem;
+            margin: 50px 0 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .coming-soon {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .coming-soon h3 {
+            margin-bottom: 10px;
+        }
+        
+        .coming-soon p {
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="header">
+        <h1>🤖 Bot Status Dashboard</h1>
+        <p>Manager view — what your AI team is doing</p>
+    </div>
+    
+    <div class="status-bar">
+        <div class="status-item">
+            <div class="status-number green">5</div>
+            <div class="status-label">Online</div>
+        </div>
+        <div class="status-item">
+            <div class="status-number yellow">0</div>
+            <div class="status-label">Issues</div>
+        </div>
+        <div class="status-item">
+            <div class="status-number">1</div>
+            <div class="status-label">Planned</div>
+        </div>
+    </div>
+    
+    <div class="bot-section">
+        
+        <!-- ACE -->
+        <div class="bot-card ace">
+            <div class="bot-header">
+                <div class="bot-emoji">🦀</div>
+                <div class="bot-info">
+                    <div class="bot-name">Ace</div>
+                    <div class="bot-role">Central Brain • Main Processor</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot online"></div>
+                    Online
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="detail-section">
+                    <div class="detail-title">Personality</div>
+                    <div class="personality-box">
+                        Sharp, capable, no-nonsense. Gets things done. A second brain with claws. No cheerleader mode — gives real talk.
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">📋</span>
+                            Genesis GTD System
+                            <span class="ref-status exists">✓ Active</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">👤</span>
+                            USER.md (Nick's preferences)
+                            <span class="ref-status exists">✓ Active</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">🧠</span>
+                            MEMORY.md (Long-term)
+                            <span class="ref-status exists">✓ Active</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">📚</span>
+                            Knowledge entries
+                            <span class="ref-status exists">✓ 8 entries</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Recent Activity (Today)</div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            Built GTD app spec and mockups
+                            <div class="activity-time">2:30 AM</div>
+                        </div>
+                        <div class="activity-item">
+                            Fixed council bots startup issue
+                            <div class="activity-time">11:15 PM</div>
+                        </div>
+                        <div class="activity-item">
+                            Created Genesis Explorer dashboard
+                            <div class="activity-time">1:00 AM</div>
+                        </div>
+                        <div class="activity-item">
+                            Processed brain dump (email teachers update)
+                            <div class="activity-time">1:56 AM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Weekly Self-Rating</div>
+                    <div class="rating-section">
+                        <div class="rating-stars">⭐⭐⭐⭐☆</div>
+                        <div>4/5 — Productive week</div>
+                        <div class="rating-note">Built major infrastructure. Some hiccups with council startup.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TITANS -->
+        <div class="bot-card titans">
+            <div class="bot-header">
+                <div class="bot-emoji">🏛️</div>
+                <div class="bot-info">
+                    <div class="bot-name">Titans Arena</div>
+                    <div class="bot-role">Strategy • Empire Building</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot online"></div>
+                    Online
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="detail-section">
+                    <div class="detail-title">Personas Inside</div>
+                    <div class="personas">
+                        <span class="persona-tag">Andrew Carnegie</span>
+                        <span class="persona-tag">John D. Rockefeller</span>
+                        <span class="persona-tag">Henry Ford</span>
+                        <span class="persona-tag">J.P. Morgan</span>
+                        <span class="persona-tag">Ryan Hawk</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">📖</span>
+                            Business strategy frameworks
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">📊</span>
+                            Nick's business context
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">🏢</span>
+                            AEA/CAET overview
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Recent Activity</div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            Health check passed
+                            <div class="activity-time">11:16 PM</div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="no-rating">No conversations yet today</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Weekly Self-Rating</div>
+                    <div class="rating-section">
+                        <div class="no-rating">No rating yet — needs first real conversation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WOLF DEN -->
+        <div class="bot-card wolfden">
+            <div class="bot-header">
+                <div class="bot-emoji">🐺</div>
+                <div class="bot-info">
+                    <div class="bot-name">Wolf Den</div>
+                    <div class="bot-role">Sales • Persuasion • Negotiation</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot online"></div>
+                    Online
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="detail-section">
+                    <div class="detail-title">Personas Inside</div>
+                    <div class="personas">
+                        <span class="persona-tag">Jordan Belfort</span>
+                        <span class="persona-tag">Chris Voss</span>
+                        <span class="persona-tag">Donald Miller</span>
+                        <span class="persona-tag">Alex Hormozi</span>
+                        <span class="persona-tag">Robert Cialdini</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">💰</span>
+                            StoryBrand framework
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">🎯</span>
+                            CAET sales targets
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">👥</span>
+                            Customer profiles
+                            <span class="ref-status exists">✓ 2 entries</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Recent Activity</div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            Gave sales advice on training
+                            <div class="activity-time">1:35 PM (yesterday)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Weekly Self-Rating</div>
+                    <div class="rating-section">
+                        <div class="no-rating">No rating yet — needs more conversations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STOICS -->
+        <div class="bot-card stoics">
+            <div class="bot-header">
+                <div class="bot-emoji">🏛️</div>
+                <div class="bot-info">
+                    <div class="bot-name">Stoic Grove</div>
+                    <div class="bot-role">Philosophy • Mindset • Resilience</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot online"></div>
+                    Online
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="detail-section">
+                    <div class="detail-title">Personas Inside</div>
+                    <div class="personas">
+                        <span class="persona-tag">Marcus Aurelius</span>
+                        <span class="persona-tag">Seneca</span>
+                        <span class="persona-tag">Epictetus</span>
+                        <span class="persona-tag">Ryan Holiday</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">📜</span>
+                            Stoic quotes database
+                            <span class="ref-status exists">✓ Active</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">📖</span>
+                            Meditations summaries
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Recent Activity</div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            Standing by for reflection
+                            <div class="activity-time">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PADDYS -->
+        <div class="bot-card paddys">
+            <div class="bot-header">
+                <div class="bot-emoji">🍺</div>
+                <div class="bot-info">
+                    <div class="bot-name">Paddy's Pub</div>
+                    <div class="bot-role">Chaos • Entertainment • Wild Ideas</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot online"></div>
+                    Online
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="detail-section">
+                    <div class="detail-title">Personas Inside</div>
+                    <div class="personas">
+                        <span class="persona-tag">Dennis</span>
+                        <span class="persona-tag">Mac</span>
+                        <span class="persona-tag">Charlie</span>
+                        <span class="persona-tag">Dee</span>
+                        <span class="persona-tag">Frank</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">🎭</span>
+                            Character profiles
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">😂</span>
+                            Running gags
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Recent Activity</div>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            Waiting to cause chaos
+                            <div class="activity-time">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">— Proposed New Bot —</div>
+        
+        <!-- GENEALOGY (NEW) -->
+        <div class="bot-card genealogy">
+            <div class="bot-header">
+                <div class="bot-emoji">🌳</div>
+                <div class="bot-info">
+                    <div class="bot-name">Ancestor Archives</div>
+                    <div class="bot-role">Genealogy • Family History • Research</div>
+                </div>
+                <div class="bot-status">
+                    <div class="status-dot offline"></div>
+                    Planned
+                </div>
+            </div>
+            <div class="bot-details">
+                <div class="coming-soon">
+                    <h3>🚧 Coming Soon</h3>
+                    <p>Dedicated bot for genealogy research, ancestor stories, DNA analysis, and family tree management.</p>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Proposed Personas</div>
+                    <div class="personas">
+                        <span class="persona-tag">The Historian</span>
+                        <span class="persona-tag">The Storyteller</span>
+                        <span class="persona-tag">The Researcher</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">Reference Documents Needed</div>
+                    <ul class="reference-list">
+                        <li>
+                            <span class="ref-icon">🌳</span>
+                            Family tree data
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">📜</span>
+                            Ancestor facts database
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">🧬</span>
+                            DNA results
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">📚</span>
+                            Research sources/links
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                        <li>
+                            <span class="ref-icon">⭐</span>
+                            Confidence rating system
+                            <span class="ref-status needed">Needed</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</body>
+</html>
